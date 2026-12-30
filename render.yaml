@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: tryweex
+    runtime: python
+    plan: free   # Free: data is wiped on restart and schedules pause while asleep. See README.
+    buildCommand: pip install -r requirements.txt
+    # One worker on purpose: the scheduler and SQLite live in this process.
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: LLM_MODEL
+        value: openai/gpt-oss-20b
+      # For Gmail and Google Calendar. Leave empty until you set up Google.
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+    # For persistent data, switch to a paid plan and uncomment:
+    # disk:
+    #   name: tryweex-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # and add the env var DATABASE_PATH=/var/data/tryweex.db

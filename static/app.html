@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRYWEEX app</title>
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="shell" id="shell">
+  <aside class="side">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="6 8 40 32" aria-hidden="true"><path stroke="#6ea8ff" d="M11 15C22 15 24 33 35 33"/><path class="p2" stroke="#fff" d="M11 33C22 33 24 15 35 15"/><path class="p3" stroke="#2563eb" d="M35 15Q44 24 35 33"/><path class="spark" d="M11 15C22 15 24 33 35 33"/></svg>
+      <span class="word">TRYWEEX</span>
+    </a>
+    <div class="credit">Created by Mohib Ullah</div>
+    <nav id="nav" aria-label="Main"></nav>
+    <span class="conn" data-conn data-state="checking"><i></i><span>Checking connection</span></span>
+  </aside>
+  <div class="work">
+    <header class="top">
+      <button type="button" class="small" id="menu" aria-label="Toggle sidebar">&#9776;</button>
+      <div class="search"><input id="search" type="search" placeholder="Search (Ctrl+K)" aria-label="Global search" autocomplete="off"><div class="drop" id="results" hidden></div></div>
+      <div class="bell"><button type="button" class="small" id="bell">Alerts <span class="badge" id="unread" hidden></span></button><div class="drop" id="notes" hidden></div></div>
+      <button type="button" class="small" id="aiToggle" aria-pressed="false">Ask AI</button>
+    </header>
+    <main id="main"></main>
+  </div>
+  <aside class="ai" id="ai" aria-label="AI panel"></aside>
+</div>
+<dialog id="dialog"></dialog>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/core.js"></script>
+<script src="/static/js/builder.js"></script>
+<script src="/static/js/views.js"></script>
+<script src="/static/js/business.js"></script>
+<script src="/static/js/ops.js"></script>
+<script src="/static/js/market.js"></script>
+<script src="/static/js/shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRYWEEX: Automate. Connect. Execute.</title>
+<meta name="description" content="AI workflow automation with branching, schedules, webhooks and human approval.">
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="land">
+<header class="wrap">
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="6 8 40 32" aria-hidden="true"><path stroke="#6ea8ff" d="M11 15C22 15 24 33 35 33"/><path class="p2" stroke="#fff" d="M11 33C22 33 24 15 35 15"/><path class="p3" stroke="#2563eb" d="M35 15Q44 24 35 33"/><path class="spark" d="M11 15C22 15 24 33 35 33"/></svg>
+    TRYWEEX
+  </a>
+  <div class="row"><span class="conn" data-conn data-state="checking"><i></i><span>Checking connection</span></span><a class="btn" href="/app">Open the app</a></div>
+</header>
+
+<section class="wrap hero">
+  <div>
+    <h1><span>Automate.</span><span>Connect.</span><span>Execute.</span></h1>
+    <p>Wire AI steps, APIs and schedules into workflows that branch, retry and wait for your approval before anything leaves the building.</p>
+    <div class="row"><a class="btn primary" href="/app">Build a workflow</a><button class="btn" id="play">Replay the example</button></div>
+  </div>
+  <div>
+    <svg class="demo" viewBox="0 0 560 340" role="img" aria-label="Example workflow: an email arrives, is analyzed, urgent mail waits for approval before a Slack alert, other mail is filed.">
+      <path class="wire" d="M150 170H190"/><path class="wire" d="M340 170C375 170 375 70 410 70"/><path class="wire" d="M340 170C375 170 375 270 410 270"/>
+      <path class="pulse" data-e="0" d="M150 170H190"/><path class="pulse" data-e="1" d="M340 170C375 170 375 70 410 70"/><path class="pulse no" data-e="2" d="M340 170C375 170 375 270 410 270"/>
+      <g data-n="0"><rect x="10" y="135" width="140" height="70" rx="12"/><text x="28" y="166">Webhook</text><text class="sub" x="28" y="186">New email arrives</text></g>
+      <g data-n="1"><rect x="190" y="135" width="150" height="70" rx="12"/><text x="208" y="166">Analyze email</text><text class="sub" x="208" y="186">gpt-oss-20b</text></g>
+      <g data-n="2"><rect x="410" y="35" width="140" height="70" rx="12"/><text x="428" y="66">Slack alert</text><text class="sub" x="428" y="86" id="hold">Needs approval</text></g>
+      <g data-n="3"><rect x="410" y="235" width="140" height="70" rx="12"/><text x="428" y="266">File a note</text><text class="sub" x="428" y="286">Routine mail</text></g>
+    </svg>
+    <p class="muted" style="color:#a1a1aa;font-size:13px;margin:6px 0 0">Illustration of a built-in template. Run real ones inside the app.</p>
+  </div>
+</section>
+
+<section class="lower">
+  <div class="wrap">
+    <h2>Every run is recorded, step by step</h2>
+    <div class="lines">
+      <div><h3>AI steps</h3><p>Summarize, classify, extract fields, triage email, read documents and call tools.</p></div>
+      <div><h3>Triggers</h3><p>Start by hand, on an interval or cron schedule, or from a signed webhook.</p></div>
+      <div><h3>Control</h3><p>If/else branches, retries with backoff, and a person in the loop for sensitive actions.</p></div>
+      <div><h3>Visibility</h3><p>Status, timing, outputs and errors for each step, with one-click run again.</p></div>
+    </div>
+    <a class="btn primary" href="/app" style="margin-top:10px">Open the app</a>
+    <p class="muted" style="margin-top:34px">Created by Mohib Ullah</p>
+  </div>
+</section>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/landing.js"></script>
+</body>
+</html>
